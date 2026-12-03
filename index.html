@@ -480,6 +480,24 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     </div>
   </article>
 
+  <article class="proj" data-cat="fpga genai" data-type="perso">
+    <div class="side"><strong>code_forge</strong>Agents LLM, VHDL, tests sur carte<span class="kind perso">Projet personnel</span></div>
+    <div>
+      <figure class="proj-visual"><img src="portfolio-assets/code-forge.svg" alt="Illustration de la chaîne : une spécification devient des tests figés, du VHDL écrit par un LLM, vérifié par GHDL et Quartus, puis testé sur une carte DE10-Lite qui lit l’identifiant 0xE5 de son accéléromètre" loading="lazy" decoding="async"></figure>
+      <h3>code_forge et bench_pilot, de la spécification à la carte FPGA</h3>
+      <p>Deux applications locales qui conçoivent du matériel avec un LLM sans lui faire confiance. code_forge part d’une spécification, fige les tests avant que le code existe, fait écrire le VHDL par le modèle et ne garde que ce qui passe la simulation GHDL dans un conteneur isolé puis la synthèse Quartus. bench_pilot reçoit le composant, programme la carte DE10-Lite et rejoue les mêmes tests sur le matériel, à travers le bus Avalon et le JTAG.</p>
+      <div class="figures">
+        <div><b>12 agents</b><span>deux orchestrateurs et dix spécialistes</span></div>
+        <div><b>0xE5</b><span>identifiant de l’accéléromètre lu sur la carte, en I²C et en SPI</span></div>
+        <div><b>132</b><span>tests automatisés</span></div>
+      </div>
+      <details><summary>Méthode de vérification</summary><p>Le modèle ne fait qu’écrire du code : les bancs de test, la synthèse, la programmation de la carte et les verdicts sont produits par le programme. Chaque défaut constaté sur une vraie exécution devient un contrôle nommé, qui explique au modèle le défaut et la correction attendue. Les blocs réutilisables (UART, SPI, I²C, PWM, racine carrée) sont vérifiés contre des modèles indépendants, puis la solidité de leurs tests est mesurée en injectant des bugs volontaires : sur le maître I²C, la part de bugs détectés est passée de 45 % à 78 % après renforcement des tests.</p></details>
+      <details><summary>Sur la carte</summary><p>Une IP de communications assemblée à partir de ces blocs (UART, SPI, I²C, 961 éléments logiques à 80,8 MHz sur MAX 10) lit l’identifiant de l’accéléromètre ADXL345 de la DE10-Lite par ses deux bus, sans matériel ajouté. bench_pilot pilote aussi un ESP32-CAM : programmation, console série dans le navigateur et caméra réseau.</p></details>
+      <ul class="tags"><li>VHDL</li><li>GHDL</li><li>Quartus</li><li>MAX 10</li><li>Avalon-MM</li><li>JTAG</li><li>ESP-IDF</li><li>Python</li><li>LLM</li><li>Multi-agents</li><li>Podman</li><li>pytest</li></ul>
+      <p style="margin-top:14px"><span class="link">Code privé</span> · <a class="link" href="#contact">Démonstration sur demande</a></p>
+    </div>
+  </article>
+
   <article class="proj" data-cat="genai" data-type="perso">
     <div class="side"><strong>Breeze</strong>Agents LLM, rendu vidéo<span class="kind perso">Projet personnel</span></div>
     <div>
@@ -523,11 +541,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <h3>Accélérateur matériel de racine carrée</h3>
       <p>Un bloc de calcul destiné à être piloté par un processeur, décrit en VHDL, synthétisé sous Quartus et validé sous ModelSim. Six architectures synthétisées et comparées : Newton, approximation successive, restes successifs, combinatoire, pipeline et structurelle. Une septième, structurelle, a été conçue sans être finalisée.</p>
       <div class="figures">
-        <div><b>4 885 → 735</b><span>éléments logiques, sans multiplicateur</span></div>
+        <div><b>4 835 → 733</b><span>éléments logiques, sans multiplicateur</span></div>
         <div><b>123,69 MHz</b><span>version pipeline, un résultat par cycle</span></div>
         <div><b>×50</b><span>sur la fréquence maximale</span></div>
       </div>
-      <details><summary>Ce que montrent les résultats</summary><p>L’algorithme des restes successifs, qui n’utilise que des additions, des décalages et des comparaisons, donne la version la plus compacte : 735 éléments logiques à 84,1 MHz. Le pipeline offre le meilleur débit, à 123,69 MHz pour 2 863 éléments logiques. Les versions structurelles sont les plus pertinentes pour une transposition vers un ASIC.</p></details>
+      <details><summary>Ce que montrent les résultats</summary><p>L’algorithme des restes successifs, qui n’utilise que des additions, des décalages et des comparaisons, donne la version la plus compacte : 733 éléments logiques à 84,1 MHz. Le pipeline offre le meilleur débit, à 123,69 MHz pour 2 863 éléments logiques. Les versions structurelles sont les plus pertinentes pour une transposition vers un ASIC.</p></details>
       <ul class="tags"><li>VHDL</li><li>Quartus</li><li>ModelSim</li><li>Pipeline</li><li>Chemin de données</li></ul>
     </div>
   </article>
