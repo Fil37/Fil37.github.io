@@ -159,6 +159,10 @@ details p{margin-top:12px}
 .js .proj.compact>div:not(.side){display:contents}
 .js .proj.compact .proj-visual{order:1;margin:0;max-width:none;border:0;border-radius:0}
 .js .proj.compact .proj-visual img{aspect-ratio:16/9}
+/* Miniature lisible en petit format, illustration détaillée seulement une fois la carte ouverte */
+.proj-visual .thumb{display:none}
+.js .proj.compact:not(.open) .proj-visual.has-thumb img:not(.thumb){display:none}
+.js .proj.compact:not(.open) .proj-visual.has-thumb .thumb{display:block}
 .js .proj.compact h3{order:3;font-size:19px;margin:6px 16px 8px}
 .js .proj.compact p:first-of-type{order:4;margin:0 16px 14px;font-size:15px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .js .proj.compact :is(.figures,details,.tags,p:not(:first-of-type)){display:none}
@@ -359,7 +363,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="intro">
     <h1>Franck<span>Essome</span></h1>
     <div>
-      <p class="role"><strong>Ingénieur systèmes embarqués, Edge AI et FPGA/SoC.</strong> Je développe des systèmes intelligents qui tournent sur la carte, sans cloud. En projets personnels, j’explore les applications d’IA générative.</p>
+      <p class="role"><strong>Ingénieur systèmes embarqués, FPGA/SoC et Edge AI.</strong> Des systèmes intelligents qui tournent sur la carte, sans cloud, vérifiés jusqu’au matériel. En projets personnels, des agents d’IA qui conçoivent du VHDL testé sur carte.</p>
       <p class="avail">Diplômé de Polytech Paris-Saclay, disponible dès maintenant. Basé à Orsay, mobile en France, en Europe et au Canada.</p>
       <div class="btns">
         <a class="btn primary js-mail" href="#contact">Écrire un e-mail</a>
@@ -394,7 +398,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <span class="trace" aria-hidden="true"></span>
       <button class="ic" data-filter="genai" aria-pressed="false">
         <span class="pkg"><span class="dot"></span><span class="ref">U5</span><span class="name">Agents LLM</span></span>
-        <span class="cap">LangGraph, Ollama, en projets personnels</span>
+        <span class="cap">VHDL généré et vérifié sur carte, en projets personnels</span>
       </button>
     </div>
     <p class="board-foot">Cliquez sur un composant pour afficher les projets qui l’utilisent.</p>
@@ -405,10 +409,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <h2>Quatre couches, un même système</h2>
   <p class="lead">Ingénieur en électronique et informatique pour l’embarqué, spécialisé SoC et MEMS. Je travaille à la jonction du matériel, du logiciel bas niveau, de la vision et de l’IA, et je sais ce qui se passe à chaque étage.</p>
   <div class="stack">
-    <div class="layer"><h3>Matériel &amp; FPGA</h3><p>Conception VHDL, IP cores, intégration Nios II sur bus Avalon-MM et tests sur carte, modélisation MEMS en VHDL-AMS.</p></div>
+    <div class="layer"><h3>Matériel &amp; FPGA</h3><p>Conception VHDL, IP cores, intégration Nios II sur bus Avalon-MM, vérification GHDL et tests sur carte, modélisation MEMS en VHDL-AMS.</p></div>
     <div class="layer"><h3>Firmware temps réel</h3><p>C bare-metal sur Nios II, FreeRTOS, Linux embarqué sur i.MX93, protocoles UART, SPI, I2C et CAN.</p></div>
     <div class="layer"><h3>Edge AI &amp; vision</h3><p>Pipelines GStreamer/OpenCV, entraînement YOLO, quantification INT8, compilation Arm Vela et inférence sur NPU.</p></div>
-    <div class="layer"><h3>IA générative, en projets personnels</h3><p>Agents LLM locaux avec LangGraph et Ollama, tool calling, extraction structurée et garde-fous contre les hallucinations.</p></div>
+    <div class="layer"><h3>IA générative, en projets personnels</h3><p>Agents LLM appliqués à la conception matérielle (VHDL vérifié en simulation, en synthèse et sur carte), et outils locaux avec garde-fous contre les hallucinations.</p></div>
   </div>
 </div></section>
 
@@ -447,6 +451,24 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     </div>
   </article>
 
+  <article class="proj featured" data-cat="fpga genai" data-type="perso">
+    <div class="side"><strong>code_forge</strong>Agents LLM, VHDL, tests sur carte<span class="kind perso">Projet personnel</span></div>
+    <div>
+      <figure class="proj-visual"><img src="portfolio-assets/code-forge.svg" alt="Illustration de la chaîne : une spécification devient des tests figés, du VHDL écrit par un LLM, vérifié par GHDL et Quartus, puis testé sur une carte DE10-Lite qui lit l’identifiant 0xE5 de son accéléromètre" loading="lazy" decoding="async"></figure>
+      <h3>code_forge et bench_pilot, de la spécification à la carte FPGA</h3>
+      <p>Deux applications locales qui conçoivent du matériel avec un LLM sans lui faire confiance. code_forge part d’une spécification, fige les tests avant que le code existe, fait écrire le VHDL par le modèle et ne garde que ce qui passe la simulation GHDL dans un conteneur isolé puis la synthèse Quartus. bench_pilot reçoit le composant, programme la carte DE10-Lite et rejoue les mêmes tests sur le matériel, à travers le bus Avalon et le JTAG.</p>
+      <div class="figures">
+        <div><b>12 agents</b><span>deux orchestrateurs et dix spécialistes</span></div>
+        <div><b>0xE5</b><span>identifiant de l’accéléromètre lu sur la carte, en I²C et en SPI</span></div>
+        <div><b>132</b><span>tests automatisés</span></div>
+      </div>
+      <details><summary>Méthode de vérification</summary><p>Le modèle ne fait qu’écrire du code : les bancs de test, la synthèse, la programmation de la carte et les verdicts sont produits par le programme. Chaque défaut constaté sur une vraie exécution devient un contrôle nommé, qui explique au modèle le défaut et la correction attendue. Les blocs réutilisables (UART, SPI, I²C, PWM, racine carrée) sont vérifiés contre des modèles indépendants, puis la solidité de leurs tests est mesurée en injectant des bugs volontaires : sur le maître I²C, la part de bugs détectés est passée de 45 % à 78 % après renforcement des tests.</p></details>
+      <details><summary>Sur la carte</summary><p>Une IP de communications assemblée à partir de ces blocs (UART, SPI, I²C, 961 éléments logiques à 80,8 MHz sur MAX 10) lit l’identifiant de l’accéléromètre ADXL345 de la DE10-Lite par ses deux bus, sans matériel ajouté. bench_pilot pilote aussi un ESP32-CAM : programmation, console série dans le navigateur et caméra réseau.</p></details>
+      <ul class="tags"><li>VHDL</li><li>GHDL</li><li>Quartus</li><li>MAX 10</li><li>Avalon-MM</li><li>JTAG</li><li>ESP-IDF</li><li>Python</li><li>LLM</li><li>Multi-agents</li><li>Podman</li><li>pytest</li></ul>
+      <p style="margin-top:14px"><span class="link">Code privé</span> · <a class="link" href="#contact">Démonstration sur demande</a></p>
+    </div>
+  </article>
+
   <article class="proj" data-cat="fpga firmware" data-type="acad">
     <div class="side"><strong>A-Cute Car</strong>DE0-Nano, Cyclone IV<br>Projet individuel, 2026<span class="kind">Projet académique</span></div>
     <div>
@@ -480,44 +502,24 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     </div>
   </article>
 
-  <article class="proj" data-cat="fpga genai" data-type="perso">
-    <div class="side"><strong>code_forge</strong>Agents LLM, VHDL, tests sur carte<span class="kind perso">Projet personnel</span></div>
-    <div>
-      <figure class="proj-visual"><img src="portfolio-assets/code-forge.svg" alt="Illustration de la chaîne : une spécification devient des tests figés, du VHDL écrit par un LLM, vérifié par GHDL et Quartus, puis testé sur une carte DE10-Lite qui lit l’identifiant 0xE5 de son accéléromètre" loading="lazy" decoding="async"></figure>
-      <h3>code_forge et bench_pilot, de la spécification à la carte FPGA</h3>
-      <p>Deux applications locales qui conçoivent du matériel avec un LLM sans lui faire confiance. code_forge part d’une spécification, fige les tests avant que le code existe, fait écrire le VHDL par le modèle et ne garde que ce qui passe la simulation GHDL dans un conteneur isolé puis la synthèse Quartus. bench_pilot reçoit le composant, programme la carte DE10-Lite et rejoue les mêmes tests sur le matériel, à travers le bus Avalon et le JTAG.</p>
-      <div class="figures">
-        <div><b>12 agents</b><span>deux orchestrateurs et dix spécialistes</span></div>
-        <div><b>0xE5</b><span>identifiant de l’accéléromètre lu sur la carte, en I²C et en SPI</span></div>
-        <div><b>132</b><span>tests automatisés</span></div>
-      </div>
-      <details><summary>Méthode de vérification</summary><p>Le modèle ne fait qu’écrire du code : les bancs de test, la synthèse, la programmation de la carte et les verdicts sont produits par le programme. Chaque défaut constaté sur une vraie exécution devient un contrôle nommé, qui explique au modèle le défaut et la correction attendue. Les blocs réutilisables (UART, SPI, I²C, PWM, racine carrée) sont vérifiés contre des modèles indépendants, puis la solidité de leurs tests est mesurée en injectant des bugs volontaires : sur le maître I²C, la part de bugs détectés est passée de 45 % à 78 % après renforcement des tests.</p></details>
-      <details><summary>Sur la carte</summary><p>Une IP de communications assemblée à partir de ces blocs (UART, SPI, I²C, 961 éléments logiques à 80,8 MHz sur MAX 10) lit l’identifiant de l’accéléromètre ADXL345 de la DE10-Lite par ses deux bus, sans matériel ajouté. bench_pilot pilote aussi un ESP32-CAM : programmation, console série dans le navigateur et caméra réseau.</p></details>
-      <ul class="tags"><li>VHDL</li><li>GHDL</li><li>Quartus</li><li>MAX 10</li><li>Avalon-MM</li><li>JTAG</li><li>ESP-IDF</li><li>Python</li><li>LLM</li><li>Multi-agents</li><li>Podman</li><li>pytest</li></ul>
-      <p style="margin-top:14px"><span class="link">Code privé</span> · <a class="link" href="#contact">Démonstration sur demande</a></p>
-    </div>
-  </article>
-
-  <article class="proj" data-cat="genai" data-type="perso">
-    <div class="side"><strong>Breeze</strong>Agents LLM, rendu vidéo<span class="kind perso">Projet personnel</span></div>
-    <div>
-      <figure class="proj-visual"><img src="portfolio-assets/breeze-electronics.jpg" alt="Aperçu d’une leçon Breeze sur la tension et le courant dans un circuit électrique" loading="lazy" decoding="async"></figure>
-      <h3>Breeze, une chaîne de production de vidéos pédagogiques par IA</h3>
-      <p>Un pipeline multi-agents qui part d’une idée reçue et en fait une vidéo animée de 90 à 180 secondes, narrée en français : recherche, simplification, script, storyboard, contrôle qualité, rendu, métadonnées et publication. Quatre chaînes thématiques (électronique, physique, mathématiques, économie) tournent dans un même processus.</p>
-      <div class="figures">
-        <div><b>9 agents</b><span>coordonnés par un orchestrateur</span></div>
-        <div><b>4 chaînes</b><span>thématiques produites en parallèle</span></div>
-        <div><b>53</b><span>scripts de test hors ligne</span></div>
-      </div>
-      <details><summary>Architecture</summary><p>Chaque agent écrit un fichier JSON lu par le suivant. L’agent de contrôle qualité peut renvoyer le script ou le storyboard jusqu’à trois fois avant le rendu. Le rendu dessine chaque image dans un navigateur piloté par Playwright, puis FFmpeg assemble la vidéo, la voix off et les sous-titres. Un tableau de bord web suit l’état de chaque agent et le coût de chaque exécution, et le fournisseur de LLM se choisit dans la configuration (OpenAI, Anthropic, Gemini ou Ollama en local).</p></details>
-      <ul class="tags"><li>Python</li><li>LLM</li><li>Multi-agents</li><li>Playwright</li><li>FFmpeg</li><li>TTS</li><li>Flask</li></ul>
-      <p style="margin-top:14px"><a class="link" href="https://github.com/Fil37/breeze.edu-pipeline">Code sur GitHub</a> · <a class="link" href="https://github.com/Fil37/breeze.edu-pipeline/blob/main/assets/breeze-demo-electronics.mp4">Voir une vidéo produite</a></p>
-    </div>
-  </article>
-
   <div class="more" id="autres-projets">
   <h3 class="more-title">Autres projets <span>· cliquez sur une carte pour le détail</span></h3>
   <div class="proj-grid">
+  <article class="proj compact" data-cat="fpga" data-type="acad">
+    <div class="side"><strong>FPGA</strong>Conception numérique<br>Binôme, 2025<span class="kind">Projet académique</span></div>
+    <div>
+      <figure class="proj-visual has-thumb"><img class="thumb" src="portfolio-assets/thumb-sqrt.svg" alt="" loading="lazy" decoding="async"><img src="portfolio-assets/sqrt-accelerator.svg" alt="Graphique : fréquence maximale et éléments logiques des 6 architectures synthétisées" loading="lazy" decoding="async"></figure>
+      <h3>Accélérateur matériel de racine carrée</h3>
+      <p>Un bloc de calcul destiné à être piloté par un processeur, décrit en VHDL, synthétisé sous Quartus et validé sous ModelSim. Six architectures synthétisées et comparées : Newton, approximation successive, restes successifs, combinatoire, pipeline et structurelle. Une septième, structurelle, a été conçue sans être finalisée.</p>
+      <div class="figures">
+        <div><b>4 835 → 733</b><span>éléments logiques, sans multiplicateur</span></div>
+        <div><b>123,69 MHz</b><span>version pipeline, un résultat par cycle</span></div>
+        <div><b>×50</b><span>sur la fréquence maximale</span></div>
+      </div>
+      <details><summary>Ce que montrent les résultats</summary><p>L’algorithme des restes successifs, qui n’utilise que des additions, des décalages et des comparaisons, donne la version la plus compacte : 733 éléments logiques à 84,1 MHz. Le pipeline offre le meilleur débit, à 123,69 MHz pour 2 863 éléments logiques. Les versions structurelles sont les plus pertinentes pour une transposition vers un ASIC.</p></details>
+      <ul class="tags"><li>VHDL</li><li>Quartus</li><li>ModelSim</li><li>Pipeline</li><li>Chemin de données</li></ul>
+    </div>
+  </article>
   <article class="proj compact" data-cat="edge" data-type="acad">
     <div class="side"><strong>Fresques</strong>Traitement d’images et ML<br>Équipe de 6, 2025–2026<span class="kind">Projet académique</span></div>
     <div>
@@ -532,21 +534,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <details><summary>Analyse des résultats</summary><p>Les fragments de Léonard de Vinci sont reconnus à 99 %, tandis que ceux de Piero della Francesca et de Tiepolo se confondent plus souvent. Les projections PCA, t-SNE et UMAP montrent pourquoi : certaines fresques forment des groupes bien séparés, d’autres se recouvrent. Limite à connaître : les fragments d’une même fresque sont répartis entre apprentissage et test, si bien que le modèle reconnaît une œuvre plutôt que le style général d’un artiste.</p></details>
       <ul class="tags"><li>Python</li><li>OpenCV</li><li>scikit-image</li><li>scikit-learn</li><li>Keras</li><li>GLCM</li><li>LBP</li><li>SVM</li><li>Random Forest</li><li>t-SNE</li><li>UMAP</li></ul>
       <p style="margin-top:14px"><a class="link" href="https://github.com/Fil37/Fragments_Classification_ML">Code sur GitHub</a></p>
-    </div>
-  </article>
-  <article class="proj compact" data-cat="fpga" data-type="acad">
-    <div class="side"><strong>FPGA</strong>Conception numérique<br>Binôme, 2025<span class="kind">Projet académique</span></div>
-    <div>
-      <figure class="proj-visual"><img src="portfolio-assets/sqrt-accelerator.svg" alt="Graphique : fréquence maximale et éléments logiques des 6 architectures synthétisées" loading="lazy" decoding="async"></figure>
-      <h3>Accélérateur matériel de racine carrée</h3>
-      <p>Un bloc de calcul destiné à être piloté par un processeur, décrit en VHDL, synthétisé sous Quartus et validé sous ModelSim. Six architectures synthétisées et comparées : Newton, approximation successive, restes successifs, combinatoire, pipeline et structurelle. Une septième, structurelle, a été conçue sans être finalisée.</p>
-      <div class="figures">
-        <div><b>4 835 → 733</b><span>éléments logiques, sans multiplicateur</span></div>
-        <div><b>123,69 MHz</b><span>version pipeline, un résultat par cycle</span></div>
-        <div><b>×50</b><span>sur la fréquence maximale</span></div>
-      </div>
-      <details><summary>Ce que montrent les résultats</summary><p>L’algorithme des restes successifs, qui n’utilise que des additions, des décalages et des comparaisons, donne la version la plus compacte : 733 éléments logiques à 84,1 MHz. Le pipeline offre le meilleur débit, à 123,69 MHz pour 2 863 éléments logiques. Les versions structurelles sont les plus pertinentes pour une transposition vers un ASIC.</p></details>
-      <ul class="tags"><li>VHDL</li><li>Quartus</li><li>ModelSim</li><li>Pipeline</li><li>Chemin de données</li></ul>
     </div>
   </article>
   <article class="proj compact" data-cat="capteurs" data-type="acad">
@@ -567,7 +554,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <article class="proj compact" data-cat="capteurs firmware" data-type="acad">
     <div class="side"><strong>C++ / MFC</strong>Instrumentation<br>Projet individuel, janvier 2026<span class="kind">Projet académique</span></div>
     <div>
-      <figure class="proj-visual"><img src="portfolio-assets/usb-accelerometer-app.svg" alt="Chaîne d’acquisition : accéléromètre USB, serveur C++ et client de visualisation des trois axes" loading="lazy" decoding="async"></figure>
+      <figure class="proj-visual has-thumb"><img class="thumb" src="portfolio-assets/thumb-usb.svg" alt="" loading="lazy" decoding="async"><img src="portfolio-assets/usb-accelerometer-app.svg" alt="Chaîne d’acquisition : accéléromètre USB, serveur C++ et client de visualisation des trois axes" loading="lazy" decoding="async"></figure>
       <h3>Acquisition et visualisation temps réel d’un accéléromètre USB</h3>
       <p>Application desktop qui acquiert, traite et affiche les trois axes d’un accéléromètre USB à 10 Hz, avec échelles dynamiques et mode plein écran.</p>
       <details><summary>Architecture</summary><p>Client-serveur sur sockets asynchrones, reprise après déconnexion à chaud, sérialisation binaire des historiques et relecture des mesures enregistrées.</p></details>
@@ -589,10 +576,26 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <ul class="tags"><li>LoRa</li><li>LoRaWAN</li><li>OTAA</li><li>Arduino</li><li>TTN</li><li>EU868</li></ul>
     </div>
   </article>
+  <article class="proj compact" data-cat="genai" data-type="perso">
+    <div class="side"><strong>Breeze</strong>Agents LLM, rendu vidéo<span class="kind perso">Projet personnel</span></div>
+    <div>
+      <figure class="proj-visual"><img src="portfolio-assets/breeze-electronics.jpg" alt="Aperçu d’une leçon Breeze sur la tension et le courant dans un circuit électrique" loading="lazy" decoding="async"></figure>
+      <h3>Breeze, une chaîne de production de vidéos pédagogiques par IA</h3>
+      <p>Un pipeline multi-agents qui part d’une idée reçue et en fait une vidéo animée de 90 à 180 secondes, narrée en français : recherche, simplification, script, storyboard, contrôle qualité, rendu, métadonnées et publication. Quatre chaînes thématiques (électronique, physique, mathématiques, économie) tournent dans un même processus.</p>
+      <div class="figures">
+        <div><b>9 agents</b><span>coordonnés par un orchestrateur</span></div>
+        <div><b>4 chaînes</b><span>thématiques produites en parallèle</span></div>
+        <div><b>53</b><span>scripts de test hors ligne</span></div>
+      </div>
+      <details><summary>Architecture</summary><p>Chaque agent écrit un fichier JSON lu par le suivant. L’agent de contrôle qualité peut renvoyer le script ou le storyboard jusqu’à trois fois avant le rendu. Le rendu dessine chaque image dans un navigateur piloté par Playwright, puis FFmpeg assemble la vidéo, la voix off et les sous-titres. Un tableau de bord web suit l’état de chaque agent et le coût de chaque exécution, et le fournisseur de LLM se choisit dans la configuration (OpenAI, Anthropic, Gemini ou Ollama en local).</p></details>
+      <ul class="tags"><li>Python</li><li>LLM</li><li>Multi-agents</li><li>Playwright</li><li>FFmpeg</li><li>TTS</li><li>Flask</li></ul>
+      <p style="margin-top:14px"><a class="link" href="https://github.com/Fil37/breeze.edu-pipeline">Code sur GitHub</a> · <a class="link" href="https://github.com/Fil37/breeze.edu-pipeline/blob/main/assets/breeze-demo-electronics.mp4">Voir une vidéo produite</a></p>
+    </div>
+  </article>
   <article class="proj compact" data-cat="genai edge" data-type="perso">
     <div class="side"><strong>Auto Clip</strong>Agents LLM, vision, rendu vidéo<span class="kind perso">Projet personnel</span></div>
     <div>
-      <figure class="proj-visual"><img src="portfolio-assets/auto-clip.svg" alt="Illustration du pipeline Auto Clip : une vidéo longue traverse cinq agents coordonnés par un orchestrateur et devient des clips verticaux sous-titrés" loading="lazy" decoding="async"></figure>
+      <figure class="proj-visual has-thumb"><img class="thumb" src="portfolio-assets/thumb-autoclip.svg" alt="" loading="lazy" decoding="async"><img src="portfolio-assets/auto-clip.svg" alt="Illustration du pipeline Auto Clip : une vidéo longue traverse cinq agents coordonnés par un orchestrateur et devient des clips verticaux sous-titrés" loading="lazy" decoding="async"></figure>
       <h3>Auto Clip, des clips verticaux tirés de vidéos longues</h3>
       <p>Une application locale qui transforme une vidéo longue (spectacle, interview, VOD Twitch de jeu vidéo) en clips verticaux de 61 à 120 secondes, sous-titrés mot à mot, avec un titre accrocheur et une miniature. Un orchestrateur coordonne cinq agents : transcription, sélection des passages, critique avec droit de veto, cadrage automatique et rendu.</p>
       <div class="figures">
@@ -606,115 +609,39 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     </div>
   </article>
   <article class="proj compact" data-cat="genai" data-type="perso">
-    <div class="side"><strong>Harness</strong>Supervision, tests isolés, sauvegarde<span class="kind perso">Projet personnel</span></div>
+    <div class="side"><strong>Environnement</strong>Agents LLM, supervision, sécurité<span class="kind perso">Projet personnel</span></div>
     <div>
-      <figure class="proj-visual"><img src="portfolio-assets/harness.svg" alt="Illustration de Harness : un service central relié à huit projets, qui rejoue leurs tests chaque nuit et résume la nuit sur une page Ce matin" loading="lazy" decoding="async"></figure>
-      <h3>Harness, le service qui fait tourner et surveille tous mes projets</h3>
-      <p>Le service central qui lance, surveille et vérifie mes huit projets locaux. Chaque nuit, il rejoue la suite de tests complète de chaque projet dans son propre environnement, lance les outils de contrôle comme Secure Agents, suit les coûts d’IA de chaque projet et résume la nuit sur une page « Ce matin », avec une notification quand quelque chose demande de l’attention.</p>
+      <figure class="proj-visual has-thumb"><img class="thumb" src="portfolio-assets/thumb-env.svg" alt="" loading="lazy" decoding="async"><img src="portfolio-assets/harness.svg" alt="Illustration de Harness : un service central relié à huit projets, qui rejoue leurs tests chaque nuit et résume la nuit sur une page Ce matin" loading="lazy" decoding="async"></figure>
+      <h3>Mon environnement d’agents : quatre outils qui tournent chaque nuit</h3>
+      <p>Quatre applications locales qui forment un même environnement. Harness lance, surveille et teste tous mes projets, Secure Agents les protège, Job Pilot suit ma recherche d’emploi et Research Planner prépare des revues techniques sourcées. Aucune ne publie ni n’envoie quoi que ce soit sans validation.</p>
       <div class="figures">
-        <div><b>8 projets</b><span>lancés, surveillés et testés</span></div>
         <div><b>1 050</b><span>tests rejoués en une nuit, sans échec</span></div>
+        <div><b>30 agents</b><span>répartis entre les quatre outils</span></div>
         <div><b>AES-256</b><span>copie chiffrée envoyée hors site chaque nuit</span></div>
       </div>
-      <details><summary>Fiabilité et sécurité</summary><p>Les tests épinglés tournent dans un conteneur Podman sans réseau, en lecture seule, sous un utilisateur non privilégié, avec des quotas et un délai maximal. Les bases et fichiers d’instance sont chiffrés avec GPG puis copiés hors du PC ; une alarme de silence publie un signal après chaque copie et envoie une alerte par e-mail s’il manque plus de 30 heures. Une mise à jour de dépendance proposée est d’abord essayée sur une copie de l’environnement, et annulée si un test échoue.</p></details>
-      <ul class="tags"><li>Python</li><li>Flask</li><li>SQLite</li><li>Podman</li><li>pytest</li><li>systemd</li><li>GPG</li><li>GitHub Actions</li><li>Tailscale</li></ul>
-      <p style="margin-top:14px"><span class="link">Code privé</span> · <a class="link" href="#contact">Démonstration sur demande</a></p>
+      <details><summary>Harness, le service central</summary><p>Il lance et surveille huit projets, rejoue chaque nuit leur suite de tests complète dans leur propre environnement, suit les coûts d’IA de chaque projet et résume la nuit sur une page « Ce matin », avec une notification quand quelque chose demande de l’attention. Les tests épinglés tournent dans un conteneur Podman sans réseau, en lecture seule, sous un utilisateur non privilégié, avec des quotas et un délai maximal. Les bases et fichiers d’instance sont chiffrés avec GPG puis copiés hors du PC ; une alarme de silence publie un signal après chaque copie et envoie une alerte par e-mail s’il manque plus de 30 heures. Une mise à jour de dépendance proposée est d’abord essayée sur une copie de l’environnement, et annulée si un test échoue.</p></details>
+      <details><summary>Secure Agents, la protection</summary><p>Cinq contrôles sur chaque projet, chaque nuit, sans jamais le modifier : permissions déclarées des agents, secrets dans les fichiers et tout l’historique Git, bibliothèques vulnérables, code dangereux et interface web en marche. Une réponse de modèle d’IA qui atteint <code>eval</code> ou une commande système est suivie dans le code. L’interface web doit écouter seulement en local ou sur le réseau privé Tailscale, sans exposition publique, avec des en-têtes et des cookies sûrs et sans trace d’erreur visible ; la sonde n’envoie que des requêtes de lecture. Les secrets trouvés sont toujours masqués dans les rapports, et seule l’analyse des dépendances interroge Internet, avec les noms et versions des paquets.</p></details>
+      <details><summary>Job Pilot, la recherche d’emploi</summary><p>Douze agents : collecte d’offres à partir de sources autorisées, filtre sur l’expérience réellement demandée, score expliqué, fiche entreprise sourcée, CV LaTeX d’une page adapté à l’offre et suivi des réponses dans la boîte mail, en lecture seule. Chaque source a été vérifiée contre ses conditions d’utilisation : API publiques (Arbeitnow, Greenhouse, Lever), pages publiques de France Travail avec relecture du robots.txt, et alertes reçues par e-mail pour les sites qui interdisent l’extraction automatique, comme LinkedIn, Indeed ou Welcome to the Jungle. Le modèle propose titres et accroches ; le programme vérifie qu’ils ne contiennent que des faits du profil et que le CV tient sur une page. Une version en ligne tourne sur Streamlit, avec une base PostgreSQL (Neon) et des tâches planifiées par GitHub Actions. <a class="link" href="https://github.com/Fil37/job_pilot">Code sur GitHub</a></p></details>
+      <details><summary>Research Planner, les revues techniques</summary><p>Sept agents cherchent dans des sources gratuites, en extraient les preuves et produisent un rapport de réalisation en PDF, avec un plan en cycle en V ; chaque décision est liée à sa source ou marquée « non sourcé ». arXiv, HAL, CORE, OpenAlex, Semantic Scholar, la recherche Scopus, GitHub, Zenodo et Hugging Face sont interrogés dans le respect de leurs conditions d’accès : aucun cookie de session réutilisé, aucune protection contournée. Le programme vérifie que chaque citation se retrouve dans le document source et contrôle les chiffres ; un document déjà lu est réutilisé pendant 30 jours en nommant l’étude qui l’a lu. Le rapport est compilé en LaTeX par Tectonic, avec une trace JSON brute de toute l’étude.</p></details>
+      <ul class="tags"><li>Python</li><li>LLM</li><li>Multi-agents</li><li>Flask</li><li>SQLite</li><li>Podman</li><li>GPG</li><li>bandit</li><li>pip-audit</li><li>Streamlit</li><li>GitHub Actions</li><li>LaTeX</li><li>pytest</li></ul>
+      <p style="margin-top:14px"><a class="link" href="https://github.com/Fil37/job_pilot">Job Pilot sur GitHub</a> · <span class="link">les trois autres en code privé</span> · <a class="link" href="#contact">Démonstration sur demande</a></p>
     </div>
   </article>
   <article class="proj compact" data-cat="genai" data-type="perso">
-    <div class="side"><strong>Secure Agents</strong>Sécurité applicative<span class="kind perso">Projet personnel</span></div>
+    <div class="side"><strong>LLM locaux</strong>LangChain, Ollama<span class="kind perso">Projet personnel</span></div>
     <div>
-      <figure class="proj-visual"><img src="portfolio-assets/secure-agents.svg" alt="Illustration de Secure Agents : un bouclier et cinq contrôles défensifs passés chaque nuit sur chaque projet" loading="lazy" decoding="async"></figure>
-      <h3>Secure Agents, une protection défensive de mes projets</h3>
-      <p>Cinq agents qui contrôlent chaque projet chaque nuit, sans jamais le modifier : permissions déclarées des agents, secrets dans les fichiers et tout l’historique Git, bibliothèques vulnérables, code dangereux et interface web en marche. Chaque problème a une gravité, une correction proposée et un état suivi d’une nuit à l’autre : nouveau, risque accepté ou faux positif.</p>
+      <figure class="proj-visual has-thumb"><img class="thumb" src="portfolio-assets/thumb-llm.svg" alt="" loading="lazy" decoding="async"><img src="portfolio-assets/agent-track.svg" alt="Illustration du superviseur Agent Track qui délègue à un expert et à des outils" loading="lazy" decoding="async"></figure>
+      <h3>Premiers pas avec les LLM : agents, recherche et mémoire</h3>
+      <p>Trois projets courts, exécutés en local avec Llama via Ollama, pour poser les bases : un superviseur qui délègue à un agent expert et à des outils, une recherche de profils publics où le modèle ne complète jamais une information manquante, et une mémoire conversationnelle tenue dans un budget de tokens.</p>
       <div class="figures">
-        <div><b>5 contrôles</b><span>sur chaque projet, chaque nuit</span></div>
-        <div><b>0</b><span>modification des projets contrôlés</span></div>
-        <div><b>39</b><span>tests, dont des faux positifs réels devenus cas de régression</span></div>
+        <div><b>3 projets</b><span>agents, recherche structurée, mémoire</span></div>
+        <div><b>100 % local</b><span>modèles exécutés avec Ollama</span></div>
+        <div><b>0</b><span>clé d’API nécessaire</span></div>
       </div>
-      <details><summary>Ce qui est vérifié</summary><p>Une réponse de modèle d’IA qui atteint <code>eval</code> ou une commande système est suivie dans le code. L’interface web doit écouter seulement en local ou sur le réseau privé Tailscale, sans exposition publique, avec des en-têtes et des cookies sûrs et sans trace d’erreur visible ; la sonde n’envoie que des requêtes de lecture. Les secrets trouvés sont toujours masqués dans les rapports, et seule l’analyse des dépendances interroge Internet, avec les noms et versions des paquets.</p></details>
-      <ul class="tags"><li>Python</li><li>bandit</li><li>pip-audit</li><li>Git</li><li>Flask</li><li>Tailscale</li><li>pytest</li></ul>
-      <p style="margin-top:14px"><span class="link">Code privé</span> · <a class="link" href="#contact">Démonstration sur demande</a></p>
-    </div>
-  </article>
-  <article class="proj compact" data-cat="genai" data-type="perso">
-    <div class="side"><strong>Job Pilot</strong>Agents LLM, collecte d’offres, LaTeX<span class="kind perso">Projet personnel</span></div>
-    <div>
-      <figure class="proj-visual"><img src="portfolio-assets/job-pilot.svg" alt="Illustration de Job Pilot : des offres venues de sources autorisées sont filtrées, classées, puis un CV adapté attend une validation avant tout envoi" loading="lazy" decoding="async"></figure>
-      <h3>Job Pilot, un copilote de recherche d’emploi qui ne décide rien à ma place</h3>
-      <p>Douze agents qui suivent une recherche d’emploi de bout en bout : collecte d’offres à partir de sources autorisées, filtre sur l’expérience réellement demandée, score expliqué, fiche entreprise sourcée, CV LaTeX d’une page adapté à l’offre et suivi des réponses dans la boîte mail, en lecture seule. Rien n’est envoyé vers l’extérieur sans validation.</p>
-      <div class="figures">
-        <div><b>12 agents</b><span>un orchestrateur et onze spécialistes</span></div>
-        <div><b>149</b><span>tests automatisés</span></div>
-        <div><b>0</b><span>envoi sans validation explicite</span></div>
-      </div>
-      <details><summary>Sources et garde-fous</summary><p>Chaque source a été vérifiée contre ses conditions d’utilisation : API publiques (Arbeitnow, Greenhouse, Lever), pages publiques de France Travail avec relecture du robots.txt, et alertes reçues par e-mail pour les sites qui interdisent l’extraction automatique, comme LinkedIn, Indeed ou Welcome to the Jungle. Le modèle propose titres et accroches ; le programme vérifie qu’ils ne contiennent que des faits du profil et que le CV tient sur une page. Une version en ligne tourne sur Streamlit, avec une base PostgreSQL (Neon) et des tâches planifiées par GitHub Actions.</p></details>
-      <ul class="tags"><li>Python</li><li>LLM</li><li>Multi-agents</li><li>Streamlit</li><li>PostgreSQL</li><li>GitHub Actions</li><li>LaTeX</li><li>IMAP</li><li>pytest</li></ul>
-      <p style="margin-top:14px"><a class="link" href="https://github.com/Fil37/job_pilot">Code sur GitHub</a></p>
-    </div>
-  </article>
-  <article class="proj compact" data-cat="genai" data-type="perso">
-    <div class="side"><strong>Research Planner</strong>Agents LLM, sources ouvertes, LaTeX<span class="kind perso">Projet personnel</span></div>
-    <div>
-      <figure class="proj-visual"><img src="portfolio-assets/research-planner.svg" alt="Illustration de Research Planner : une tâche, des sources ouvertes, des preuves extraites et un rapport PDF où chaque décision cite sa source" loading="lazy" decoding="async"></figure>
-      <h3>Research Planner, une revue technique où chaque décision cite sa source</h3>
-      <p>À partir d’une tâche décrite en quelques lignes et de contraintes en texte libre, sept agents cherchent dans des sources gratuites (articles, dépôts de code, jeux de données, documentation), en extraient les preuves et produisent un rapport de réalisation en PDF, avec un plan en cycle en V. Chaque décision du rapport est liée à sa source ou marquée « non sourcé ».</p>
-      <div class="figures">
-        <div><b>7 agents</b><span>un orchestrateur et six spécialistes</span></div>
-        <div><b>124</b><span>tests automatisés</span></div>
-        <div><b>100 %</b><span>des décisions sourcées ou marquées « non sourcé »</span></div>
-      </div>
-      <details><summary>Sources et vérification</summary><p>arXiv, HAL, CORE, OpenAlex, Semantic Scholar, la recherche Scopus, GitHub, Zenodo et Hugging Face sont interrogés dans le respect de leurs conditions d’accès : aucun cookie de session réutilisé, aucune protection contournée. Le programme vérifie que chaque citation se retrouve dans le document source et contrôle les chiffres ; un document déjà lu est réutilisé pendant 30 jours en nommant l’étude qui l’a lu. Le rapport est compilé en LaTeX par Tectonic, avec une trace JSON brute de toute l’étude.</p></details>
-      <ul class="tags"><li>Python</li><li>LLM</li><li>Multi-agents</li><li>LaTeX</li><li>Tectonic</li><li>arXiv</li><li>OpenAlex</li><li>Flask</li><li>pytest</li></ul>
-      <p style="margin-top:14px"><span class="link">Code privé</span> · <a class="link" href="#contact">Démonstration sur demande</a></p>
-    </div>
-  </article>
-  <article class="proj compact" data-cat="genai" data-type="perso">
-    <div class="side"><strong>Agent Track</strong>LangChain, Ollama<span class="kind perso">Projet personnel</span></div>
-    <div>
-      <figure class="proj-visual"><img src="portfolio-assets/agent-track.svg" alt="Illustration du superviseur Agent Track qui délègue à un expert et à des outils" loading="lazy" decoding="async"></figure>
-      <h3>Agent multi-outils avec superviseur et expert</h3>
-      <p>Un agent superviseur, exécuté en local avec Llama 3.1 8B via Ollama, qui délègue les questions musicales à un agent expert et traite les calculs avec un outil dédié. L’expert interroge le flux RSS public d’une chaîne YouTube, sans clé d’API ni scraping, et a pour consigne de ne jamais inventer de titre, de date ou de lien.</p>
-      <div class="figures">
-        <div><b>2 agents</b><span>superviseur et expert spécialisé</span></div>
-        <div><b>2 outils</b><span>flux RSS et calculatrice sécurisée</span></div>
-        <div><b>0</b><span>clé d’API, modèle exécuté en local</span></div>
-      </div>
-      <details><summary>Sécurité des outils</summary><p>La calculatrice analyse l’expression avec l’arbre syntaxique de Python et n’accepte que des nombres et des opérations de base, avec une longueur et un exposant bornés : aucun code arbitraire ne peut être exécuté. Les outils renvoient leurs erreurs en JSON plutôt que de les masquer, et des tests pytest vérifient que les tentatives d’injection sont rejetées.</p></details>
-      <ul class="tags"><li>Python</li><li>LangChain</li><li>LangGraph</li><li>Ollama</li><li>Llama 3.1</li><li>Tool calling</li><li>pytest</li></ul>
-      <p style="margin-top:14px"><a class="link" href="https://github.com/Fil37/agent-track">Code sur GitHub</a></p>
-    </div>
-  </article>
-  <article class="proj compact" data-cat="genai" data-type="perso">
-    <div class="side"><strong>Streamlit</strong>Recherche structurée<span class="kind perso">Projet personnel</span></div>
-    <div>
-      <figure class="proj-visual"><img src="portfolio-assets/profile-search.svg" alt="Illustration de l’interface de recherche et de validation structurée de profils publics" loading="lazy" decoding="async"></figure>
-      <h3>Agent de recherche de profils publics avec garde-fous</h3>
-      <p>Application Streamlit et en ligne de commande qui transforme une demande en langage naturel en critères explicites (nom, poste, entreprise, lieu), extraits par Llama en local et validés par Pydantic. Les résultats viennent uniquement des moteurs de recherche : le modèle ne complète jamais une information manquante.</p>
-      <div class="figures">
-        <div><b>4 moteurs</b><span>interrogés en cascade</span></div>
-        <div><b>65/100</b><span>score minimal avant le fournisseur payant</span></div>
-        <div><b>8 tests</b><span>exécutés hors ligne</span></div>
-      </div>
-      <details><summary>Fiabilité</summary><p>DDGS est interrogé en premier, puis Brave et Exa, et SerpApi uniquement si aucun candidat n’atteint 65/100 avec un nom correspondant. Chaque candidat reçoit un score pondéré selon les critères retrouvés dans son titre ou son extrait (nom 40, entreprise 25, poste 20, lieu 15), après normalisation des accents. Les critères non retrouvés sont affichés comme non vérifiés, avec les sources.</p></details>
-      <ul class="tags"><li>Python</li><li>Streamlit</li><li>LangChain</li><li>Ollama</li><li>Pydantic</li><li>DDGS</li><li>pytest</li></ul>
-      <p style="margin-top:14px"><a class="link" href="https://github.com/Fil37/professional-profile-search">Code sur GitHub</a></p>
-    </div>
-  </article>
-  <article class="proj compact" data-cat="genai" data-type="perso">
-    <div class="side"><strong>Llama 3.2</strong>LLM local<span class="kind perso">Projet personnel</span></div>
-    <div>
-      <figure class="proj-visual"><img src="portfolio-assets/llm-memory.svg" alt="Illustration de la mémoire conversationnelle à fenêtre glissante et de la sortie structurée" loading="lazy" decoding="async"></figure>
-      <h3>Fondations LLM et gestion de la mémoire conversationnelle</h3>
-      <p>Trois briques de base d’une application LLM, avec Llama 3.2 en local via Ollama : des prompts qui séparent rôle, contexte et demande, une sortie structurée validée par un schéma Pydantic, et un chat dont l’historique est tronqué pour tenir dans un budget de tokens.</p>
-      <div class="figures">
-        <div><b>388</b><span>tokens de budget d’historique par défaut</span></div>
-        <div><b>Pydantic</b><span>sortie structurée validée</span></div>
-        <div><b>100 % local</b><span>aucune donnée envoyée à un service externe</span></div>
-      </div>
-      <details><summary>Gestion de la mémoire</summary><p>L’historique conserve les échanges les plus récents, toujours complets et commençant par un message utilisateur, tant qu’ils tiennent dans le budget. Le nombre de tokens est estimé à 1,3 par mot, un choix assumé comme approximatif. Le budget se règle par variable d’environnement, et des tests vérifient le comportement de la troncature.</p></details>
-      <ul class="tags"><li>Python</li><li>LangChain</li><li>Ollama</li><li>Llama 3.2</li><li>Prompt engineering</li><li>Pydantic</li><li>pytest</li></ul>
-      <p style="margin-top:14px"><a class="link" href="https://github.com/Fil37/llm-foundations-memory">Code sur GitHub</a></p>
+      <details><summary>Agent multi-outils avec superviseur et expert</summary><p>Un agent superviseur, exécuté en local avec Llama 3.1 8B via Ollama, qui délègue les questions musicales à un agent expert et traite les calculs avec un outil dédié. L’expert interroge le flux RSS public d’une chaîne YouTube, sans clé d’API ni scraping, et a pour consigne de ne jamais inventer de titre, de date ou de lien. La calculatrice analyse l’expression avec l’arbre syntaxique de Python et n’accepte que des nombres et des opérations de base, avec une longueur et un exposant bornés : aucun code arbitraire ne peut être exécuté. Les outils renvoient leurs erreurs en JSON plutôt que de les masquer, et des tests pytest vérifient que les tentatives d’injection sont rejetées. <a class="link" href="https://github.com/Fil37/agent-track">Code sur GitHub</a></p></details>
+      <details><summary>Recherche de profils publics avec garde-fous</summary><p>Application Streamlit et en ligne de commande qui transforme une demande en langage naturel en critères explicites (nom, poste, entreprise, lieu), extraits par Llama en local et validés par Pydantic. Les résultats viennent uniquement des moteurs de recherche : le modèle ne complète jamais une information manquante. DDGS est interrogé en premier, puis Brave et Exa, et SerpApi uniquement si aucun candidat n’atteint 65/100 avec un nom correspondant. Chaque candidat reçoit un score pondéré selon les critères retrouvés dans son titre ou son extrait (nom 40, entreprise 25, poste 20, lieu 15), après normalisation des accents. Les critères non retrouvés sont affichés comme non vérifiés, avec les sources. <a class="link" href="https://github.com/Fil37/professional-profile-search">Code sur GitHub</a></p></details>
+      <details><summary>Fondations LLM et mémoire conversationnelle</summary><p>Trois briques de base d’une application LLM, avec Llama 3.2 en local via Ollama : des prompts qui séparent rôle, contexte et demande, une sortie structurée validée par un schéma Pydantic, et un chat dont l’historique est tronqué pour tenir dans un budget de tokens. L’historique conserve les échanges les plus récents, toujours complets et commençant par un message utilisateur, tant qu’ils tiennent dans le budget. Le nombre de tokens est estimé à 1,3 par mot, un choix assumé comme approximatif. Le budget se règle par variable d’environnement, et des tests vérifient le comportement de la troncature. <a class="link" href="https://github.com/Fil37/llm-foundations-memory">Code sur GitHub</a></p></details>
+      <ul class="tags"><li>Python</li><li>LangChain</li><li>LangGraph</li><li>Ollama</li><li>Llama</li><li>Tool calling</li><li>Pydantic</li><li>Streamlit</li><li>pytest</li></ul>
     </div>
   </article>
   </div>
