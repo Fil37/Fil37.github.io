@@ -638,6 +638,38 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     </div>
   </article>
   <article class="proj compact" data-cat="genai" data-type="perso">
+    <div class="side"><strong>Job Pilot</strong>Agents LLM, collecte d’offres, LaTeX<span class="kind perso">Projet personnel</span></div>
+    <div>
+      <figure class="proj-visual"><img src="portfolio-assets/job-pilot.svg" alt="Illustration de Job Pilot : des offres venues de sources autorisées sont filtrées, classées, puis un CV adapté attend une validation avant tout envoi" loading="lazy" decoding="async"></figure>
+      <h3>Job Pilot, un copilote de recherche d’emploi qui ne décide rien à ma place</h3>
+      <p>Douze agents qui suivent une recherche d’emploi de bout en bout : collecte d’offres à partir de sources autorisées, filtre sur l’expérience réellement demandée, score expliqué, fiche entreprise sourcée, CV LaTeX d’une page adapté à l’offre et suivi des réponses dans la boîte mail, en lecture seule. Rien n’est envoyé vers l’extérieur sans validation.</p>
+      <div class="figures">
+        <div><b>12 agents</b><span>un orchestrateur et onze spécialistes</span></div>
+        <div><b>149</b><span>tests automatisés</span></div>
+        <div><b>0</b><span>envoi sans validation explicite</span></div>
+      </div>
+      <details><summary>Sources et garde-fous</summary><p>Chaque source a été vérifiée contre ses conditions d’utilisation : API publiques (Arbeitnow, Greenhouse, Lever), pages publiques de France Travail avec relecture du robots.txt, et alertes reçues par e-mail pour les sites qui interdisent l’extraction automatique, comme LinkedIn, Indeed ou Welcome to the Jungle. Le modèle propose titres et accroches ; le programme vérifie qu’ils ne contiennent que des faits du profil et que le CV tient sur une page. Une version en ligne tourne sur Streamlit, avec une base PostgreSQL (Neon) et des tâches planifiées par GitHub Actions.</p></details>
+      <ul class="tags"><li>Python</li><li>LLM</li><li>Multi-agents</li><li>Streamlit</li><li>PostgreSQL</li><li>GitHub Actions</li><li>LaTeX</li><li>IMAP</li><li>pytest</li></ul>
+      <p style="margin-top:14px"><a class="link" href="https://github.com/Fil37/job_pilot">Code sur GitHub</a></p>
+    </div>
+  </article>
+  <article class="proj compact" data-cat="genai" data-type="perso">
+    <div class="side"><strong>Research Planner</strong>Agents LLM, sources ouvertes, LaTeX<span class="kind perso">Projet personnel</span></div>
+    <div>
+      <figure class="proj-visual"><img src="portfolio-assets/research-planner.svg" alt="Illustration de Research Planner : une tâche, des sources ouvertes, des preuves extraites et un rapport PDF où chaque décision cite sa source" loading="lazy" decoding="async"></figure>
+      <h3>Research Planner, une revue technique où chaque décision cite sa source</h3>
+      <p>À partir d’une tâche décrite en quelques lignes et de contraintes en texte libre, sept agents cherchent dans des sources gratuites (articles, dépôts de code, jeux de données, documentation), en extraient les preuves et produisent un rapport de réalisation en PDF, avec un plan en cycle en V. Chaque décision du rapport est liée à sa source ou marquée « non sourcé ».</p>
+      <div class="figures">
+        <div><b>7 agents</b><span>un orchestrateur et six spécialistes</span></div>
+        <div><b>124</b><span>tests automatisés</span></div>
+        <div><b>100 %</b><span>des décisions sourcées ou marquées « non sourcé »</span></div>
+      </div>
+      <details><summary>Sources et vérification</summary><p>arXiv, HAL, CORE, OpenAlex, Semantic Scholar, la recherche Scopus, GitHub, Zenodo et Hugging Face sont interrogés dans le respect de leurs conditions d’accès : aucun cookie de session réutilisé, aucune protection contournée. Le programme vérifie que chaque citation se retrouve dans le document source et contrôle les chiffres ; un document déjà lu est réutilisé pendant 30 jours en nommant l’étude qui l’a lu. Le rapport est compilé en LaTeX par Tectonic, avec une trace JSON brute de toute l’étude.</p></details>
+      <ul class="tags"><li>Python</li><li>LLM</li><li>Multi-agents</li><li>LaTeX</li><li>Tectonic</li><li>arXiv</li><li>OpenAlex</li><li>Flask</li><li>pytest</li></ul>
+      <p style="margin-top:14px"><span class="link">Code privé</span> · <a class="link" href="#contact">Démonstration sur demande</a></p>
+    </div>
+  </article>
+  <article class="proj compact" data-cat="genai" data-type="perso">
     <div class="side"><strong>Agent Track</strong>LangChain, Ollama<span class="kind perso">Projet personnel</span></div>
     <div>
       <figure class="proj-visual"><img src="portfolio-assets/agent-track.svg" alt="Illustration du superviseur Agent Track qui délègue à un expert et à des outils" loading="lazy" decoding="async"></figure>
