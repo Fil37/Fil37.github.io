@@ -598,10 +598,42 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div class="figures">
         <div><b>6 agents</b><span>un orchestrateur et cinq spécialistes</span></div>
         <div><b>×4</b><span>transcription sur GPU local plutôt que CPU</span></div>
-        <div><b>365</b><span>tests automatisés</span></div>
+        <div><b>457</b><span>tests automatisés</span></div>
       </div>
       <details><summary>Architecture</summary><p>La transcription tourne sur la carte graphique avec whisper.cpp (Vulkan) : 6 minutes au lieu de 24 sur le processeur pour la même vidéo. Un LLM choisit les passages et rédige titres et accroches ; des contrôles nommés rejettent les titres génériques, les accroches répétées ou les noms propres mal transcrits. Pour le jeu vidéo, les pics d’activité du chat Twitch et du son guident la sélection, et le cadrage détecte la webcam du streamer pour composer un écran partagé. Un critique indépendant peut refuser un clip. Le rendu passe par FFmpeg, l’état des runs et des coûts est suivi dans SQLite, et une interface Flask permet de retoucher un clip, d’en créer un à la main depuis la transcription ou de superviser la santé des agents.</p></details>
       <ul class="tags"><li>Python</li><li>LLM</li><li>Multi-agents</li><li>whisper.cpp</li><li>OpenCV</li><li>FFmpeg</li><li>Flask</li><li>SQLite</li><li>pytest</li></ul>
+      <p style="margin-top:14px"><span class="link">Code privé</span> · <a class="link" href="#contact">Démonstration sur demande</a></p>
+    </div>
+  </article>
+  <article class="proj compact" data-cat="genai" data-type="perso">
+    <div class="side"><strong>Harness</strong>Supervision, tests isolés, sauvegarde<span class="kind perso">Projet personnel</span></div>
+    <div>
+      <figure class="proj-visual"><img src="portfolio-assets/harness.svg" alt="Illustration de Harness : un service central relié à huit projets, qui rejoue leurs tests chaque nuit et résume la nuit sur une page Ce matin" loading="lazy" decoding="async"></figure>
+      <h3>Harness, le service qui fait tourner et surveille tous mes projets</h3>
+      <p>Le service central qui lance, surveille et vérifie mes huit projets locaux. Chaque nuit, il rejoue la suite de tests complète de chaque projet dans son propre environnement, lance les outils de contrôle comme Secure Agents, suit les coûts d’IA de chaque projet et résume la nuit sur une page « Ce matin », avec une notification quand quelque chose demande de l’attention.</p>
+      <div class="figures">
+        <div><b>8 projets</b><span>lancés, surveillés et testés</span></div>
+        <div><b>1 050</b><span>tests rejoués en une nuit, sans échec</span></div>
+        <div><b>AES-256</b><span>copie chiffrée envoyée hors site chaque nuit</span></div>
+      </div>
+      <details><summary>Fiabilité et sécurité</summary><p>Les tests épinglés tournent dans un conteneur Podman sans réseau, en lecture seule, sous un utilisateur non privilégié, avec des quotas et un délai maximal. Les bases et fichiers d’instance sont chiffrés avec GPG puis copiés hors du PC ; une alarme de silence publie un signal après chaque copie et envoie une alerte par e-mail s’il manque plus de 30 heures. Une mise à jour de dépendance proposée est d’abord essayée sur une copie de l’environnement, et annulée si un test échoue.</p></details>
+      <ul class="tags"><li>Python</li><li>Flask</li><li>SQLite</li><li>Podman</li><li>pytest</li><li>systemd</li><li>GPG</li><li>GitHub Actions</li><li>Tailscale</li></ul>
+      <p style="margin-top:14px"><span class="link">Code privé</span> · <a class="link" href="#contact">Démonstration sur demande</a></p>
+    </div>
+  </article>
+  <article class="proj compact" data-cat="genai" data-type="perso">
+    <div class="side"><strong>Secure Agents</strong>Sécurité applicative<span class="kind perso">Projet personnel</span></div>
+    <div>
+      <figure class="proj-visual"><img src="portfolio-assets/secure-agents.svg" alt="Illustration de Secure Agents : un bouclier et cinq contrôles défensifs passés chaque nuit sur chaque projet" loading="lazy" decoding="async"></figure>
+      <h3>Secure Agents, une protection défensive de mes projets</h3>
+      <p>Cinq agents qui contrôlent chaque projet chaque nuit, sans jamais le modifier : permissions déclarées des agents, secrets dans les fichiers et tout l’historique Git, bibliothèques vulnérables, code dangereux et interface web en marche. Chaque problème a une gravité, une correction proposée et un état suivi d’une nuit à l’autre : nouveau, risque accepté ou faux positif.</p>
+      <div class="figures">
+        <div><b>5 contrôles</b><span>sur chaque projet, chaque nuit</span></div>
+        <div><b>0</b><span>modification des projets contrôlés</span></div>
+        <div><b>39</b><span>tests, dont des faux positifs réels devenus cas de régression</span></div>
+      </div>
+      <details><summary>Ce qui est vérifié</summary><p>Une réponse de modèle d’IA qui atteint <code>eval</code> ou une commande système est suivie dans le code. L’interface web doit écouter seulement en local ou sur le réseau privé Tailscale, sans exposition publique, avec des en-têtes et des cookies sûrs et sans trace d’erreur visible ; la sonde n’envoie que des requêtes de lecture. Les secrets trouvés sont toujours masqués dans les rapports, et seule l’analyse des dépendances interroge Internet, avec les noms et versions des paquets.</p></details>
+      <ul class="tags"><li>Python</li><li>bandit</li><li>pip-audit</li><li>Git</li><li>Flask</li><li>Tailscale</li><li>pytest</li></ul>
       <p style="margin-top:14px"><span class="link">Code privé</span> · <a class="link" href="#contact">Démonstration sur demande</a></p>
     </div>
   </article>
