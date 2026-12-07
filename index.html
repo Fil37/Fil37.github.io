@@ -406,7 +406,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </div></section>
 
 <section class="block" id="couches"><div class="wrap">
-  <h2>Quatre couches, un même système</h2>
+  <h2>Mes quatre domaines</h2>
   <p class="lead">Ingénieur en électronique et informatique pour l’embarqué, spécialisé SoC et MEMS. Je travaille à la jonction du matériel, du logiciel bas niveau, de la vision et de l’IA, et je sais ce qui se passe à chaque étage.</p>
   <div class="stack">
     <div class="layer"><h3>Matériel &amp; FPGA</h3><p>Conception VHDL, IP cores, intégration Nios II sur bus Avalon-MM, vérification GHDL et tests sur carte, modélisation MEMS en VHDL-AMS.</p></div>
@@ -435,7 +435,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <p class="count" aria-live="polite"></p>
 
   <article class="proj featured" data-cat="edge" data-type="acad">
-    <div class="side"><strong>CYCLOPE 2</strong>Vision &amp; IA<br>Équipe de 3, nov. 2025 – févr. 2026<span class="kind">Projet académique</span></div>
+    <div class="side"><strong>CYCLOPE 2</strong>Vision &amp; IA<br>Équipe de 3, nov. 2025 à févr. 2026<span class="kind">Projet académique</span></div>
     <div>
       <figure class="proj-visual"><img src="portfolio-assets/cyclope-results.svg" alt="Graphique : mAP50 des entraînements YOLOv11m, sur les jeux de validation d’origine puis sur les jeux reconstruits" loading="lazy" decoding="async"></figure>
       <h3>Lunettes d’aide à la mobilité : détection de feux et passages piétons</h3>
@@ -487,7 +487,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </article>
 
   <article class="proj" data-cat="firmware fpga capteurs" data-type="acad">
-    <div class="side"><strong>Bus CAN</strong>Architecture hétérogène<br>Équipe de 3, déc. 2025 – janv. 2026<span class="kind">Projet académique</span></div>
+    <div class="side"><strong>Bus CAN</strong>Architecture hétérogène<br>Équipe de 3, déc. 2025 à janv. 2026<span class="kind">Projet académique</span></div>
     <div>
       <figure class="proj-visual"><img src="portfolio-assets/can-world-clock.svg" alt="Illustration du banc : FPGA Nios II relié en SPI au STM32 et à son capteur de température, STM32 relié en CAN à l’ESP32 et son écran OLED" loading="lazy" decoding="async"></figure>
       <h3>Horloge mondiale distribuée et télémétrie thermique</h3>
@@ -521,7 +521,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     </div>
   </article>
   <article class="proj compact" data-cat="edge" data-type="acad">
-    <div class="side"><strong>Fresques</strong>Traitement d’images et ML<br>Équipe de 6, 2025–2026<span class="kind">Projet académique</span></div>
+    <div class="side"><strong>Fresques</strong>Traitement d’images et ML<br>Équipe de 6, 2025-2026<span class="kind">Projet académique</span></div>
     <div>
       <figure class="proj-visual"><img src="portfolio-assets/fresques-classification.jpg" alt="Fragments réels des six fresques, projection t-SNE des descripteurs de texture et taux de bonne classification des modèles" loading="lazy" decoding="async"></figure>
       <h3>Identifier l’artiste d’un fragment de fresque</h3>
@@ -537,7 +537,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     </div>
   </article>
   <article class="proj compact" data-cat="capteurs" data-type="acad">
-    <div class="side"><strong>MEMS</strong>MEMS+, Cadence Virtuoso<br>Binôme, 2025–2026<span class="kind">Projet académique</span></div>
+    <div class="side"><strong>MEMS</strong>MEMS+, Cadence Virtuoso<br>Binôme, 2025-2026<span class="kind">Projet académique</span></div>
     <div>
       <figure class="proj-visual"><img src="portfolio-assets/mems-accelerometer.jpg" alt="Capture MEMS+ du modèle 3D de l’accéléromètre et de sa réponse fréquentielle, avec les résultats de simulation" loading="lazy" decoding="async"></figure>
       <h3>Accéléromètre MEMS capacitif pour inclinomètre</h3>
@@ -670,7 +670,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <ul>
         <li>Détection de chute : estimation de pose YOLOv8n-Pose (17 points), quatre descripteurs géométriques, classifieur neuronal compact (debout, assis, au sol, en chute), puis vote temporel et confirmation avant l’alerte. Une première approche par CNN 3D, trop sensible au décor des vidéos, a été abandonnée.</li>
         <li>Supervision du conducteur : cinq modèles exécutés en parallèle par des travailleurs asynchrones (corps, tête et mains, téléphone, orientation de la tête, 35 repères faciaux, état des yeux).</li>
-        <li>Quantification : en élargissant le jeu de calibration à 4 417 images, les scores du détecteur de téléphone en INT8 sont passés de 0,08–0,10 à 0,85–0,95 ; sa latence est passée de 135 à 38 ms avec une entrée de 320 × 320.</li>
+        <li>Quantification : en élargissant le jeu de calibration à 4 417 images, les scores du détecteur de téléphone en INT8 sont passés de 0,08-0,10 à 0,85-0,95 ; sa latence est passée de 135 à 38 ms avec une entrée de 320 × 320.</li>
         <li>Phases de faisabilité : FreeRTOS double cœur et envoi d’images en TCP sur ESP32-CAM, détection locale et suivi par filtre de Kalman avec la MaixCAM Pro, passerelle UART à trames CRC-8/MAXIM avec resynchronisation et tracker embarqué sur la LPC55S69.</li>
         <li>Projet organisé en 5 lots et 24 sous-tâches, avec un suivi écrit des expérimentations.</li>
       </ul>
@@ -687,15 +687,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
   <div class="sidejobs">
     <h3>Jobs étudiants</h3>
-    <p class="ctx">Exercés en parallèle des études : relation client, travail en équipe et rythme soutenu.</p>
-    <div class="sj"><div><strong>Équipier polyvalent</strong>McDonald’s, Gif-sur-Yvette</div><div class="when">Avril 2024 – mai 2025</div><p>Service en période d’affluence, gestion des demandes et retours clients, participation à la gestion des stocks et des commandes.</p></div>
-    <div class="sj"><div><strong>Agent d’accueil</strong>Samsic, pour la RATP</div><div class="when">Juin – juillet 2024</div><p>Accueil, information et orientation des voyageurs en direction de l’aéroport de Paris-Beauvais, aide à l’achat des titres de transport.</p></div>
+    <p class="ctx">Exercés pendant mes études, au contact des clients et en équipe.</p>
+    <div class="sj"><div><strong>Équipier polyvalent</strong>McDonald’s, Gif-sur-Yvette</div><div class="when">Avril 2024 à mai 2025</div><p>Service en période d’affluence, gestion des demandes et retours clients, participation à la gestion des stocks et des commandes.</p></div>
+    <div class="sj"><div><strong>Agent d’accueil</strong>Samsic, pour la RATP</div><div class="when">Juin à juillet 2024</div><p>Accueil, information et orientation des voyageurs en direction de l’aéroport de Paris-Beauvais, aide à l’achat des titres de transport.</p></div>
   </div>
 </div></section>
 
 <section class="block" id="competences"><div class="wrap">
   <h2>Compétences</h2>
-  <p class="lead">Une base matérielle solide, complétée par le logiciel, la vision et l’IA générative.</p>
+  <p class="lead">Le matériel d’abord, puis le logiciel, la vision et l’IA générative.</p>
   <div class="skillgroup">
     <h3>Mises en œuvre en entreprise</h3>
     <p class="ctx">Pratiquées en stage chez BNBxTech et à l’Université de Parme.</p>
@@ -748,9 +748,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section class="block" id="formation"><div class="wrap">
   <h2>Formation</h2>
   <div class="edu" style="margin-top:36px">
-    <div><span class="when">2023–2026</span><h3>Diplôme d’ingénieur, Polytech Paris-Saclay</h3><p>Électronique et informatique pour l’embarqué, spécialisation SoC et MEMS.</p></div>
-    <div><span class="when">2022–2023</span><h3>Classe préparatoire intégrée, ISTAMA</h3><p>Douala, Cameroun.</p></div>
-    <div><span class="when">Aujourd’hui</span><h3>Ce que je cherche</h3><p>Une équipe R&amp;D où concevoir des systèmes embarqués intelligents, robustes et sobres en mémoire, latence et consommation.</p></div>
+    <div><span class="when">2023-2026</span><h3>Diplôme d’ingénieur, Polytech Paris-Saclay</h3><p>Électronique et informatique pour l’embarqué, spécialisation SoC et MEMS.</p></div>
+    <div><span class="when">2022-2023</span><h3>Classe préparatoire intégrée, ISTAMA</h3><p>Douala, Cameroun.</p></div>
+    <div><span class="when">Aujourd’hui</span><h3>Ce que je cherche</h3><p>Une équipe R&amp;D où concevoir des systèmes embarqués intelligents, fiables et économes en mémoire, en latence et en énergie.</p></div>
   </div>
 </div></section>
 
