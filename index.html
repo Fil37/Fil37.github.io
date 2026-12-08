@@ -309,8 +309,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .layer p,.edu p{font-size:9pt}
   .proj{grid-template-columns:120px 1fr;gap:12pt;padding:7pt 0;break-inside:avoid}
   .proj[hidden]{display:grid!important}
-  .proj.compact{display:grid!important;border:0!important;padding:7pt 0!important}
-  .proj.compact *{display:revert!important}
+  /* « Autres projets » on paper: one card per row like the flagships (the 3-column grid squeezed them, 2026-12-08) */
+  .proj-grid{display:block!important}
+  .proj.compact,.js .proj.compact{display:grid!important;grid-template-columns:120px 1fr;gap:12pt;border:0!important;border-top:1px solid #ccc!important;border-radius:0!important;padding:7pt 0!important;break-inside:avoid;box-shadow:none!important;transform:none!important}
+  .js .proj.compact>*{order:0!important}
+  .js .proj.compact>div:not(.side){display:block!important}
+  .js .proj.compact .side{padding:0!important;font-size:8pt!important}
+  .js .proj.compact .side strong{display:block!important;font-size:9pt!important;margin:0!important}
+  .js .proj.compact .side .kind{display:table!important}
+  .js .proj.compact h3{display:block!important;margin:0 0 4pt!important;font-size:12pt!important}
+  .js .proj.compact p{display:block!important;margin:0 0 5pt!important;font-size:inherit!important;-webkit-line-clamp:unset!important;overflow:visible!important}
+  .js .proj.compact .figures,.js .proj.compact .tags{display:flex!important}
+  .js .proj.compact details{display:block!important}
+  .js .proj.compact .proj-visual,.js .proj.compact .proj-visual *,.js .proj.compact .more-btn,.js .proj.compact .link{display:none!important}
+  .more-title{break-after:avoid}
   .more-btn,.more-title span{display:none!important}
   .proj h3,.proj.featured h3{font-size:12pt;margin-bottom:4pt}
   .proj p{margin-bottom:5pt;max-width:none}
