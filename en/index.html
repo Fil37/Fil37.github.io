@@ -502,11 +502,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <h3>Line-following robot on a Nios II FPGA SoC</h3>
       <p>An A-Cute Car robot driven by a DE0-Nano board. The SoC is built in Qsys (Nios II, SDRAM, Avalon-MM bus) with VHDL components: 16 kHz PWM generation for both motors and an Avalon interface for the 7 infrared sensors, whose threshold is set from the processor. The PID control loop, written in bare-metal C, is based on a characterisation of the motors. I had already won the CUTE competition on this same platform in my third year.</p>
       <div class="figures">
-        <div><b>200 Hz</b><span>PID control loop</span></div>
+        <div><b>≈ 200 Hz</b><span>PID loop, paced every 5 ms</span></div>
         <div><b>16 kHz</b><span>hardware PWM, 2 motors</span></div>
         <div><b>7</b><span>IR sensors thresholded in hardware</span></div>
       </div>
-      <details><summary>Control and calibration</summary><p>The line position is computed from the first and last active sensors. The proportional gain is boosted in tight turns and the speed increases on straight lines. I wrote two calibration programs: a raw reading of the 7 sensors on black and white backgrounds to tune the hardware threshold, and a keyboard-driven motor test bench. These measurements set the motors' dead zone and a correction factor of 1.18 to compensate for the asymmetry between the left and right motors.</p></details>
+      <details><summary>Control and calibration</summary><p>The line position is computed from the first and last active sensors. From the first tight turn, the proportional gain rises from 40 to 120, and from the first well-centred stretch, the base speed rises from 300 to 500; both settings then stay in place. I wrote two calibration programs: a raw reading of the 7 sensors on black and white backgrounds to tune the hardware threshold, and a keyboard-driven motor test bench. These measurements set the motors' dead zone and a correction factor of 1.18 to compensate for the asymmetry between the left and right motors.</p></details>
       <ul class="tags"><li>VHDL</li><li>Quartus</li><li>Qsys</li><li>Nios II</li><li>Avalon-MM</li><li>SPI ADC</li><li>PWM</li><li>PID</li><li>Bare-metal C</li></ul>
       <p style="margin-top:14px"><a class="link" href="https://github.com/Fil37/SoC-Project">Code on GitHub</a></p>
     </div>

@@ -502,11 +502,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <h3>Robot suiveur de ligne sur SoC FPGA Nios II</h3>
       <p>Robot A-Cute Car piloté par une carte DE0-Nano. Le SoC est construit sous Qsys (Nios II, SDRAM, bus Avalon-MM) avec des composants VHDL : génération PWM à 16 kHz pour les deux moteurs et interface Avalon des 7 capteurs infrarouges, dont le seuil se règle depuis le processeur. La régulation PID, écrite en C bare-metal, s’appuie sur une caractérisation des moteurs. J’avais déjà remporté la compétition CUTE sur cette même plateforme en 3e année.</p>
       <div class="figures">
-        <div><b>200 Hz</b><span>boucle de régulation PID</span></div>
+        <div><b>≈ 200 Hz</b><span>boucle PID cadencée toutes les 5 ms</span></div>
         <div><b>16 kHz</b><span>PWM matérielle, 2 moteurs</span></div>
         <div><b>7</b><span>capteurs IR seuillés en matériel</span></div>
       </div>
-      <details><summary>Régulation et calibration</summary><p>La position de la ligne est calculée à partir du premier et du dernier capteur actif. Le gain proportionnel est renforcé dans les virages serrés et la vitesse augmente en ligne droite. J’ai écrit deux programmes de calibration : une lecture brute des 7 capteurs sur fond noir et fond blanc pour régler le seuil matériel, et un banc de test des moteurs piloté au clavier. Ces mesures ont fixé la zone morte des moteurs et un coefficient de correction de 1,18 pour compenser la dissymétrie entre moteur gauche et moteur droit.</p></details>
+      <details><summary>Régulation et calibration</summary><p>La position de la ligne est calculée à partir du premier et du dernier capteur actif. Dès le premier virage serré, le gain proportionnel passe de 40 à 120, et dès la première ligne bien centrée, la vitesse de base passe de 300 à 500 ; ces deux réglages restent ensuite acquis. J’ai écrit deux programmes de calibration : une lecture brute des 7 capteurs sur fond noir et fond blanc pour régler le seuil matériel, et un banc de test des moteurs piloté au clavier. Ces mesures ont fixé la zone morte des moteurs et un coefficient de correction de 1,18 pour compenser la dissymétrie entre moteur gauche et moteur droit.</p></details>
       <ul class="tags"><li>VHDL</li><li>Quartus</li><li>Qsys</li><li>Nios II</li><li>Avalon-MM</li><li>ADC SPI</li><li>PWM</li><li>PID</li><li>C bare-metal</li></ul>
       <p style="margin-top:14px"><a class="link" href="https://github.com/Fil37/SoC-Project">Code sur GitHub</a></p>
     </div>
