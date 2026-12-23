@@ -500,7 +500,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div>
       <figure class="proj-visual"><img src="../portfolio-assets/line-follower-fpga.svg" alt="Illustration of the robot on its track, with the bar of 7 infrared sensors and the chain sensors, VHDL, PID and motors" loading="lazy" decoding="async"></figure>
       <h3>Line-following robot on a Nios II FPGA SoC</h3>
-      <p>An A-Cute Car robot driven by a DE0-Nano board. I built the SoC in Qsys (Nios II, SDRAM, Avalon-MM bus) and wrote the Avalon interfaces of two IP cores around VHDL blocks provided by the course: 16 kHz PWM control of both motors, and reading the 7 infrared sensors through the ADC over SPI, with a threshold set from the processor. The PID control loop, written in bare-metal C, is based on a characterisation of the motors. I had already won the CUTE competition on this same platform in my third year.</p>
+      <p>An A-Cute Car robot driven by a DE0-Nano board. I built the SoC in Qsys (Nios II, SDRAM, Avalon-MM bus) and wrote three Avalon IP cores in VHDL, one after the other: a 16-bit register, 16 kHz PWM control of both motors, then reading the 7 infrared sensors through the ADC over SPI, clocked at 2 kHz by a PLL, with a threshold set from the processor. The PID control loop, written in bare-metal C, is based on a characterisation of the motors. I had already won the CUTE competition on this same platform in my third year.</p>
       <div class="figures">
         <div><b>≈ 200 Hz</b><span>PID loop, paced every 5 ms</span></div>
         <div><b>16 kHz</b><span>hardware PWM, 2 motors</span></div>
