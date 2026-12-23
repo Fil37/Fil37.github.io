@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Franck Essome, ingénieur systèmes embarqués et Edge AI</title>
 <meta name="description" content="Portfolio de Franck Fils Baring Essome, ingénieur systèmes embarqués : FPGA/SoC, firmware temps réel, Edge AI sur NPU, vision par ordinateur et agents LLM locaux.">
+<link rel="alternate" hreflang="fr" href="https://fil37.github.io/">
+<link rel="alternate" hreflang="en" href="https://fil37.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://fil37.github.io/">
 <meta name="theme-color" content="#0F3D2E">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Franck Essome, ingénieur systèmes embarqués et Edge AI">
@@ -351,6 +354,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .contact-grid{gap:14pt}
   .contact li{padding:4pt 0}
 }
+.lang{display:flex;align-items:center;gap:2px;order:3;font-size:13px;font-weight:700;font-family:"IBM Plex Mono",monospace}
+.lang a,.lang span{padding:4px 7px;border-radius:4px;text-decoration:none;color:var(--muted)}
+.lang a:hover{color:var(--ink);background:rgba(0,0,0,.05)}
+.lang [aria-current]{color:var(--ink);border:1px solid var(--rule)}
+.nav>nav{order:2}
+.lang-hint{background:var(--mask);color:var(--silk);font-size:14px;text-align:center;padding:8px 16px}
+.lang-hint a{color:var(--gold);font-weight:700}
+.lang-hint button{margin-left:12px;background:none;border:0;color:inherit;font:inherit;cursor:pointer;text-decoration:underline}
+@media (max-width:620px){.lang{order:1;margin-left:auto}.menu-btn{order:2;margin-left:10px!important}.nav>nav{order:3}}
+@media print{.lang,.lang-hint{display:none!important}}
 </style>
 </head>
 <body>
@@ -358,6 +371,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <header class="site"><div class="wrap nav">
   <a class="brand" href="#top">Franck Essome</a>
+  <div class="lang" role="group" aria-label="Langue"><span aria-current="true">FR</span><a href="en/" hreflang="en" lang="en" data-lang="en">EN</a></div>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="bars" aria-hidden="true"></span>Menu</button>
   <nav aria-label="Sections" id="menu"><ul>
     <li><a href="#couches">Expertise</a></li>
@@ -874,6 +888,24 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   }
   rev.addEventListener('click',showPhone);
   window.addEventListener('beforeprint',showPhone);
+})();
+</script>
+<script>
+(function(){
+  [].slice.call(document.querySelectorAll('.lang a[data-lang]')).forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('lang',a.dataset.lang)}catch(e){}})});
+})();
+</script>
+<script>
+(function(){
+  var c=null;try{c=localStorage.getItem('lang')}catch(e){}
+  if(c==='en'){location.replace('en/'+location.hash);return}
+  var l=(navigator.languages&&navigator.languages[0])||navigator.language||'';
+  if(c||/^fr/i.test(l))return;
+  var d=document.createElement('div');d.className='lang-hint';d.lang='en';
+  d.innerHTML='This page is also available in English. <a href="en/" data-lang="en">Read it in English</a><button type="button">Stay in French</button>';
+  d.querySelector('a').addEventListener('click',function(){try{localStorage.setItem('lang','en')}catch(e){}});
+  d.querySelector('button').addEventListener('click',function(){try{localStorage.setItem('lang','fr')}catch(e){}d.remove()});
+  document.body.insertBefore(d,document.body.firstChild);
 })();
 </script>
 </body>
