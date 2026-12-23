@@ -498,7 +498,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <article class="proj" data-cat="fpga firmware" data-type="acad">
     <div class="side"><strong>A-Cute Car</strong>DE0-Nano, Cyclone IV<br>Projet individuel, 2026<span class="kind">Projet académique</span></div>
     <div>
-      <figure class="proj-visual"><img src="portfolio-assets/line-follower-fpga.svg" alt="Illustration du robot sur sa piste, avec la barre de 7 capteurs infrarouges et la chaîne capteurs, VHDL, PID et moteurs" loading="lazy" decoding="async"></figure>
+      <figure class="proj-visual"><img src="portfolio-assets/line-follower-fpga.svg" alt="Illustration du robot sur sa piste, avec ses 7 capteurs infrarouges, le seuil de 110 entre noir et blanc, et les trois IP cores Avalon du SoC autour du Nios II" loading="lazy" decoding="async"></figure>
       <h3>Robot suiveur de ligne sur SoC FPGA Nios II</h3>
       <p>Robot A-Cute Car piloté par une carte DE0-Nano. J’ai construit le SoC sous Qsys (Nios II, SDRAM, bus Avalon-MM) et écrit en VHDL trois IP cores Avalon, l’un après l’autre : un registre 16 bits, la commande des deux moteurs en PWM à 16 kHz, puis la lecture des 7 capteurs infrarouges par l’ADC en SPI, cadencée à 2 kHz par une PLL, avec un seuil réglé depuis le processeur. La régulation PID, écrite en C bare-metal, s’appuie sur une caractérisation des moteurs. J’avais déjà remporté la compétition CUTE sur cette même plateforme en 3e année.</p>
       <div class="figures">
