@@ -471,8 +471,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <div><b>0.581</b><span>recall, best score in realistic conditions</span></div>
         <div><b>13</b><span>augmentations compared over 14 training runs</span></div>
       </div>
-      <details><summary>Approach</summary><p>Each augmentation was evaluated on its own before combining the best six, which reached 0.728 mAP50 on the original validation sets. Those sets contained augmented images and no empty scenes, so they overstated the scores: we rebuilt them from real images only. On this harder test, the freeze/unfreeze strategy (backbone frozen for the first 5 epochs) improved results by 75% over standard training.</p></details>
-      <ul class="tags"><li>YOLOv11m</li><li>PyTorch</li><li>Ultralytics</li><li>Transfer learning</li><li>Data augmentation</li><li>Pre-annotation</li><li>ONNX</li><li>OpenCV</li><li>Raspberry Pi</li><li>Jetson</li></ul>
+      <details><summary>Approach</summary><p>Each augmentation was evaluated on its own before combining six of them, which reached 0.728 mAP50 on the original validation sets. Those sets contained augmented images and no empty scenes, so they overstated the scores: we rebuilt them from real images only. On this harder test, the freeze/unfreeze strategy (backbone frozen for the first 5 epochs) improved results by 75% over standard training.</p></details>
+      <ul class="tags"><li>YOLOv11m</li><li>PyTorch</li><li>Ultralytics</li><li>Transfer learning</li><li>Data augmentation</li><li>Pre-annotation</li><li>ONNX</li><li>OpenCV</li></ul>
       <p style="margin-top:14px"><a class="link" href="https://github.com/Fil37/cyclope2-yolov11-mobility">Code on GitHub</a></p>
     </div>
   </article>
@@ -553,7 +553,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <h3>Identifying the artist of a fresco fragment</h3>
       <p>Matching each of 2,610 fragments to its original fresco, among six works by six artists (Leonardo da Vinci, Michelangelo, Perugino, Piero della Francesca, Tiepolo, Lanzani). Each fragment is described by its texture (Haralick features on GLCM, LBP) and its colour (HSV and LAB histograms), then classified by an SVM, a Random Forest, a neural network and a vote combining them. I was in charge of the texture part: extracting and analysing the Haralick and LBP descriptors.</p>
       <div class="figures">
-        <div><b>91.5%</b><span>accuracy, weighted vote</span></div>
+        <div><b>91.5%</b><span>accuracy, vote of five models</span></div>
         <div><b>87.3%</b><span>with texture alone (SVM)</span></div>
         <div><b>2,610</b><span>fragments, 519 of them in the test set</span></div>
       </div>
@@ -685,17 +685,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <span class="kind">Internship work</span>
         <figure class="proj-visual" style="margin-top:14px"><img src="../portfolio-assets/imx93-vision-pipeline.svg" alt="Diagram of the two prototypes on i.MX93: fall-detection pipeline at 23.3 FPS and driver-monitoring pipeline at 11 FPS" loading="lazy" decoding="async"></figure>
         <h4>Two Edge AI prototypes on NXP i.MX93: fall detection (HAR) and driver monitoring (DMS)</h4>
-        <p>A feasibility study run on four successive platforms (ESP32-CAM, MaixCAM Pro, LPC55S69, then i.MX93), which led to two prototypes running entirely on the board, with no cloud. Models are quantised to INT8 and compiled with Arm Vela for the Ethos-U65 NPU. Feasibility and integration are validated on the target; accuracy on an annotated dataset is still to be measured.</p>
+        <p>A feasibility study run on four successive platforms (ESP32-CAM, MaixCAM Pro, LPC55S69, then i.MX93), which led to two prototypes running entirely on the board, with no cloud. Models are quantised to INT8 and compiled with Arm Vela for the Ethos-U65 NPU. Feasibility and integration are validated on the target; the accuracy of the two full pipelines on an annotated dataset is still to be measured.</p>
         <div class="figures">
           <div><b>23.3 FPS</b><span>full fall-detection pipeline</span></div>
           <div><b>11 FPS</b><span>driver monitoring, 5 models</span></div>
           <div><b>99.7%</b><span>of the pose model's operators on the NPU</span></div>
         </div>
-        <ul class="tags"><li>Python</li><li>C/C++</li><li>GStreamer</li><li>OpenCV</li><li>TFLite</li><li>INT8</li><li>Arm Vela</li><li>Ethos-U65</li><li>YOLOv8n-Pose</li><li>YOLOX</li><li>WHENet</li><li>FreeRTOS</li></ul>
+        <ul class="tags"><li>Python</li><li>C/C++</li><li>GStreamer</li><li>OpenCV</li><li>TensorFlow/Keras</li><li>TFLite</li><li>INT8</li><li>Arm Vela</li><li>Ethos-U65</li><li>YOLOv8n-Pose</li><li>YOLOX</li><li>WHENet</li><li>FreeRTOS</li></ul>
       </div>
       <ul>
         <li>Fall detection: YOLOv8n-Pose pose estimation (17 keypoints), four geometric features, a compact neural classifier (standing, sitting, on the floor, falling), then temporal voting and confirmation before raising an alert. A first 3D CNN approach was dropped because it was too sensitive to video backgrounds.</li>
         <li>Driver monitoring: five models run in parallel by asynchronous workers (body, head and hands, phone, head orientation, 35 facial landmarks, eye state).</li>
+        <li>Eye state: a classifier trained with TensorFlow/Keras, 94.7% accuracy on 17,199 test images before quantisation, then converted to INT8 TensorFlow Lite.</li>
         <li>Quantisation: widening the calibration set to 4,417 images raised the INT8 phone detector's scores from 0.08-0.10 to 0.85-0.95, and cut its latency from 135 to 38 ms with a 320 × 320 input.</li>
         <li>Feasibility phases: dual-core FreeRTOS and TCP image streaming on the ESP32-CAM, on-device detection with Kalman-filter tracking on the MaixCAM Pro, a UART gateway with CRC-8/MAXIM frames and resynchronisation, plus an embedded tracker, on the LPC55S69.</li>
         <li>Project organised into 5 work packages and 24 sub-tasks, with a written log of the experiments.</li>
@@ -727,7 +728,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <p class="ctx">Practised during internships at BNBxTech and the University of Parma.</p>
     <dl>
       <div class="skillrow"><dt>Languages &amp; systems</dt><dd>C/C++, Python, embedded Linux (i.MX93), FreeRTOS, MCUXpresso, ONNX to TFLite conversion, Git</dd></div>
-      <div class="skillrow"><dt>Edge AI &amp; vision</dt><dd>OpenCV, GStreamer, TensorFlow Lite, YOLOv8n-Pose, YOLOX-Nano, YOLOv9, WHENet, INT8 quantisation, Arm Vela, Ethos-U65 NPU, Kalman filter</dd></div>
+      <div class="skillrow"><dt>Edge AI &amp; vision</dt><dd>OpenCV, GStreamer, TensorFlow/Keras, TensorFlow Lite, YOLOv8n-Pose, YOLOX-Nano, YOLOv9, WHENet, INT8 quantisation, Arm Vela, Ethos-U65 NPU, Kalman filter</dd></div>
       <div class="skillrow"><dt>Platforms</dt><dd>NXP FRDM-i.MX93, MaixCAM Pro, ESP32-CAM, LPC55S69, Arduino Uno and Mega, ESP32</dd></div>
       <div class="skillrow"><dt>Communication</dt><dd>UART, CRC-8/MAXIM, TCP</dd></div>
       <div class="skillrow"><dt>Motor control</dt><dd>PI control, state machines, interrupts, Hall-effect sensors, analogue signal conditioning</dd></div>

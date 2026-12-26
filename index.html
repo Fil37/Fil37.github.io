@@ -471,8 +471,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <div><b>0,581</b><span>rappel, meilleur score en conditions réalistes</span></div>
         <div><b>13</b><span>augmentations comparées, 14 entraînements</span></div>
       </div>
-      <details><summary>Démarche</summary><p>Chaque augmentation a été évaluée séparément avant de combiner les six meilleures, ce qui a donné une mAP50 de 0,728 sur les jeux de validation d’origine. Ces jeux contenaient des images augmentées et aucune scène vide, ce qui surestimait les scores : nous les avons reconstruits avec des images réelles uniquement. Sur ce test plus exigeant, la stratégie freeze/unfreeze (backbone gelé les 5 premières epochs) a apporté +75 % par rapport à l’entraînement classique.</p></details>
-      <ul class="tags"><li>YOLOv11m</li><li>PyTorch</li><li>Ultralytics</li><li>Transfer learning</li><li>Data augmentation</li><li>Pré-annotation</li><li>ONNX</li><li>OpenCV</li><li>Raspberry Pi</li><li>Jetson</li></ul>
+      <details><summary>Démarche</summary><p>Chaque augmentation a été évaluée séparément avant d’en combiner six, ce qui a donné une mAP50 de 0,728 sur les jeux de validation d’origine. Ces jeux contenaient des images augmentées et aucune scène vide, ce qui surestimait les scores : nous les avons reconstruits avec des images réelles uniquement. Sur ce test plus exigeant, la stratégie freeze/unfreeze (backbone gelé les 5 premières epochs) a apporté +75 % par rapport à l’entraînement classique.</p></details>
+      <ul class="tags"><li>YOLOv11m</li><li>PyTorch</li><li>Ultralytics</li><li>Transfer learning</li><li>Data augmentation</li><li>Pré-annotation</li><li>ONNX</li><li>OpenCV</li></ul>
       <p style="margin-top:14px"><a class="link" href="https://github.com/Fil37/cyclope2-yolov11-mobility">Code sur GitHub</a></p>
     </div>
   </article>
@@ -553,7 +553,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <h3>Identifier l’artiste d’un fragment de fresque</h3>
       <p>Attribuer chacun des 2 610 fragments à sa fresque d’origine, parmi six œuvres de six artistes (Léonard de Vinci, Michel-Ange, Le Pérugin, Piero della Francesca, Tiepolo, Lanzani). Chaque fragment est décrit par sa texture (Haralick sur GLCM, LBP) et sa couleur (histogrammes HSV et LAB), puis classé par SVM, Random Forest, un réseau de neurones et un vote combinant ces modèles. J’ai pris en charge la partie texture : extraction et analyse des descripteurs Haralick et LBP.</p>
       <div class="figures">
-        <div><b>91,5 %</b><span>de bonne classification, vote pondéré</span></div>
+        <div><b>91,5 %</b><span>de bonne classification, vote de cinq modèles</span></div>
         <div><b>87,3 %</b><span>avec la texture seule (SVM)</span></div>
         <div><b>2 610</b><span>fragments, dont 519 en test</span></div>
       </div>
@@ -685,17 +685,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <span class="kind">Réalisation de stage</span>
         <figure class="proj-visual" style="margin-top:14px"><img src="portfolio-assets/imx93-vision-pipeline.svg" alt="Schéma des deux prototypes sur i.MX93 : chaîne de détection de chute à 23,3 FPS et chaîne de supervision du conducteur à 11 FPS" loading="lazy" decoding="async"></figure>
         <h4>Deux prototypes Edge AI sur NXP i.MX93 : détection de chute (HAR) et supervision du conducteur (DMS)</h4>
-        <p>Une étude de faisabilité menée sur quatre plateformes successives (ESP32-CAM, MaixCAM Pro, LPC55S69, puis i.MX93), qui a abouti à deux prototypes exécutés entièrement sur la carte, sans cloud. Les modèles sont quantifiés en INT8 et compilés avec Arm Vela pour le NPU Ethos-U65. La faisabilité et l’intégration sont validées sur la cible ; la mesure de précision sur un corpus annoté reste à mener.</p>
+        <p>Une étude de faisabilité menée sur quatre plateformes successives (ESP32-CAM, MaixCAM Pro, LPC55S69, puis i.MX93), qui a abouti à deux prototypes exécutés entièrement sur la carte, sans cloud. Les modèles sont quantifiés en INT8 et compilés avec Arm Vela pour le NPU Ethos-U65. La faisabilité et l’intégration sont validées sur la cible ; la précision des deux chaînes complètes sur un corpus annoté reste à mesurer.</p>
         <div class="figures">
           <div><b>23,3 FPS</b><span>chaîne complète de détection de chute</span></div>
           <div><b>11 FPS</b><span>supervision du conducteur, 5 modèles</span></div>
           <div><b>99,7 %</b><span>des opérateurs du modèle de pose sur le NPU</span></div>
         </div>
-        <ul class="tags"><li>Python</li><li>C/C++</li><li>GStreamer</li><li>OpenCV</li><li>TFLite</li><li>INT8</li><li>Arm Vela</li><li>Ethos-U65</li><li>YOLOv8n-Pose</li><li>YOLOX</li><li>WHENet</li><li>FreeRTOS</li></ul>
+        <ul class="tags"><li>Python</li><li>C/C++</li><li>GStreamer</li><li>OpenCV</li><li>TensorFlow/Keras</li><li>TFLite</li><li>INT8</li><li>Arm Vela</li><li>Ethos-U65</li><li>YOLOv8n-Pose</li><li>YOLOX</li><li>WHENet</li><li>FreeRTOS</li></ul>
       </div>
       <ul>
         <li>Détection de chute : estimation de pose YOLOv8n-Pose (17 points), quatre descripteurs géométriques, classifieur neuronal compact (debout, assis, au sol, en chute), puis vote temporel et confirmation avant l’alerte. Une première approche par CNN 3D, trop sensible au décor des vidéos, a été abandonnée.</li>
         <li>Supervision du conducteur : cinq modèles exécutés en parallèle par des travailleurs asynchrones (corps, tête et mains, téléphone, orientation de la tête, 35 repères faciaux, état des yeux).</li>
+        <li>État des yeux : classifieur entraîné avec TensorFlow/Keras, 94,7 % de bonnes réponses sur 17 199 images de test avant quantification, puis converti en TensorFlow Lite INT8.</li>
         <li>Quantification : en élargissant le jeu de calibration à 4 417 images, les scores du détecteur de téléphone en INT8 sont passés de 0,08-0,10 à 0,85-0,95 ; sa latence est passée de 135 à 38 ms avec une entrée de 320 × 320.</li>
         <li>Phases de faisabilité : FreeRTOS double cœur et envoi d’images en TCP sur ESP32-CAM, détection locale et suivi par filtre de Kalman avec la MaixCAM Pro, passerelle UART à trames CRC-8/MAXIM avec resynchronisation et tracker embarqué sur la LPC55S69.</li>
         <li>Projet organisé en 5 lots et 24 sous-tâches, avec un suivi écrit des expérimentations.</li>
@@ -727,7 +728,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <p class="ctx">Pratiquées en stage chez BNBxTech et à l’Université de Parme.</p>
     <dl>
       <div class="skillrow"><dt>Langages &amp; systèmes</dt><dd>C/C++, Python, Linux embarqué (i.MX93), FreeRTOS, MCUXpresso, conversion ONNX vers TFLite, Git</dd></div>
-      <div class="skillrow"><dt>Edge AI &amp; vision</dt><dd>OpenCV, GStreamer, TensorFlow Lite, YOLOv8n-Pose, YOLOX-Nano, YOLOv9, WHENet, quantification INT8, Arm Vela, NPU Ethos-U65, filtre de Kalman</dd></div>
+      <div class="skillrow"><dt>Edge AI &amp; vision</dt><dd>OpenCV, GStreamer, TensorFlow/Keras, TensorFlow Lite, YOLOv8n-Pose, YOLOX-Nano, YOLOv9, WHENet, quantification INT8, Arm Vela, NPU Ethos-U65, filtre de Kalman</dd></div>
       <div class="skillrow"><dt>Plateformes</dt><dd>NXP FRDM-i.MX93, MaixCAM Pro, ESP32-CAM, LPC55S69, Arduino Uno et Mega, ESP32</dd></div>
       <div class="skillrow"><dt>Communication</dt><dd>UART, CRC-8/MAXIM, TCP</dd></div>
       <div class="skillrow"><dt>Contrôle moteur</dt><dd>Régulation PI, machines à états, interruptions, capteurs à effet Hall, conditionnement analogique</dd></div>
